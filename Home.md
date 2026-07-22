@@ -14,7 +14,7 @@ This wiki mirrors the current source tree and is intended to give server operato
 - [Architecture](./Architecture.md)
 - [Services](./Services.md)
 - [Features](./Features.md)
-- [Commands](./Commands.md)
+- [Commands](Commands.md)
 - [API](./API.md)
 - [Minigames](./Minigames.md)
 - [Configuration](./Configuration.md)
