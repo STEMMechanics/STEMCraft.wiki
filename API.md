@@ -15,6 +15,7 @@ STEMCraftAPI api = STEMCraftAPI.api();
 `STEMCraftAPI` exposes the following runtime service families:
 
 - `commands()`
+- `comets()`
 - `config()`
 - `audit()`
 - `database()`
@@ -44,9 +45,13 @@ STEMCraftAPI api = STEMCraftAPI.api();
 
 ## Main Extension Areas
 
+### Comets
+
+`CometService` launches destructive comet events at an impact location. Calls may use a random direction or supply a horizontal direction, with optional `CometLoot` block ranges scattered around the terminal geode. See [comets.md](comets.md).
+
 ### Mailboxes
 
-`MailboxService` queues letters and item stacks to a recipient UUID. `MailSendRequest` accepts either a player UUID or system string as its sender; player names are resolved internally. See the repository's `docs/mailboxes.md` for examples.
+`MailboxService` queues letters and item stacks to a recipient UUID. `MailSendRequest` accepts either a player UUID or system string as its sender; player names are resolved internally. See [mailboxes.md](mailboxes.md) for examples.
 
 ### Dynamic Holograms
 
@@ -270,6 +275,6 @@ Useful supporting API types include:
 
 The repository already contains longer-form API notes in:
 
-- `docs/developer-api.md`
+- `docs/dev/developer-api.md`
 - `docs/STEMCRAFT_API.md`
-- `docs/tab-completion.md`
+- `docs/dev/tab-completion.md`
