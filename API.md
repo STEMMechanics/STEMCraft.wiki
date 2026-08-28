@@ -32,6 +32,7 @@ STEMCraftAPI api = STEMCraftAPI.api();
 `STEMCraftAPI` exposes the following runtime service families:
 
 - `commands()`
+- `coordinateBar()`
 - `comets()`
 - `config()`
 - `audit()`
@@ -120,6 +121,27 @@ Whether a save checkpoint is currently running.
 <!-- /javadoc -->
 
 ## Main Extension Areas
+
+### Coordinate bar
+
+`CoordinateBarService` lets extensions register ordered, player-specific `Component` providers for `/coordbar`. Providers return `null` when inactive. Registrations are keyed by owning plugin and ID, replace cleanly during reloads, and are discarded when their owning plugin is disabled.
+
+<!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/coordinatebar/CoordinateBarService.java -->
+Extension point for adding contextual, live content to the coordinate boss bar.
+
+### `register()`
+
+Register or replace a provider owned by a plugin.
+Lower priority values render first. Registrations belonging to disabled plugins are discarded.
+
+### `unregister()`
+
+Remove one provider registration.
+
+### `render()`
+
+Render the currently active additions for a player in display order.
+<!-- /javadoc -->
 
 ### Comets
 
