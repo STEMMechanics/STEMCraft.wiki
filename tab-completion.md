@@ -1,5 +1,63 @@
 # Tab Completion Guide
 
+## API reference
+
+<!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/tabcomplete/TabCompleteService.java -->
+Service for managing tab completion providers.
+
+### `register()`
+
+Register a tab completion provider with a specific name.
+
+**Parameters**
+
+- `name` — The name of the tab completion provider.
+
+- `callback` — The callback to provide tab completions.
+
+**Example: Registering a provider**
+
+```java
+
+api.tabComplete().register("arena", (player, args) -> arenaIds);
+
+```
+
+### `getCompletionList()`
+
+Get a list of tab completions for a specific provider name.
+
+**Parameters**
+
+- `name` — The name of the tab completion provider.
+
+- `player` — The player requesting tab completions.
+
+- `args` — The current arguments typed by the player.
+
+**Returns**
+
+- A list of tab completions.
+<!-- /javadoc -->
+
+<!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/tabcomplete/TabCompletionProvider.java -->
+Functional interface for providing tab completions for commands.
+
+### `provide()`
+
+Provides a list of tab completions based on the player and current arguments.
+
+**Parameters**
+
+- `player` — The player requesting tab completions.
+
+- `args` — The current arguments typed by the player.
+
+**Returns**
+
+- A list of tab completions.
+<!-- /javadoc -->
+
 This guide covers the STEMCraft command tab-completion system:
 
 - writing completion providers with `api.tabComplete().register(...)`

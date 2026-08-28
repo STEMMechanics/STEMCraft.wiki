@@ -41,31 +41,66 @@ Dialog labels and messages are configurable under `mailboxes.dialog` and `mailbo
 
 Recipients are identified only by UUID. Their current known name is resolved internally.
 
-Send as a player:
+Mail may be sent as a player UUID or as a named server/plugin system.
+
+Check `result.queued()` before treating the send as successful. `result.message()` describes failures, including unknown UUIDs or payloads that cannot fit in a mailbox.
+
+`MailboxService#hasMail(UUID)` reports whether the player has delivered mail waiting.
+
+<!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/mailbox/MailboxService.java -->
+Public API for sending and querying mailbox deliveries.
+
+### `send()`
+
+Queues mail for delivery. A written letter is generated automatically and
+included with any supplied items; an empty item list sends a letter only.
+
+**Parameters**
+
+- `request` — sender, recipient, message, items, and optional delivery delay
+
+**Returns**
+
+- whether the delivery was queued and an explanatory failure message
+
+**Example: Sending system mail**
 
 ```java
-MailSendResult result = api.mailboxes().send(new MailSendRequest(
-    senderUuid,
-    recipientUuid,
-    "Thanks for helping!",
-    List.of(new ItemStack(Material.DIAMOND, 3))
-));
-```
 
-Send as the server or another named system:
-
-```java
 MailSendResult result = api.mailboxes().send(new MailSendRequest(
     "STEMCraft",
     recipientUuid,
     "Your weekly reward",
     rewardItems
 ));
+
 ```
 
-Check `result.queued()` before treating the send as successful. `result.message()` describes failures, including unknown UUIDs or payloads that cannot fit in a mailbox.
+**Example: Sending player mail**
 
-`MailboxService#hasMail(UUID)` reports whether the player has delivered mail waiting.
+```java
+
+MailSendResult result = api.mailboxes().send(new MailSendRequest(
+    senderUuid,
+    recipientUuid,
+    "Thanks for helping!",
+    List.of(new ItemStack(Material.DIAMOND, 3))
+));
+
+```
+
+### `hasMail()`
+
+Returns whether the player's delivered inbox currently contains mail.
+
+**Parameters**
+
+- `playerUuid` — player whose delivered inbox should be checked
+
+**Returns**
+
+- `true` when delivered mail is waiting
+<!-- /javadoc -->
 
 ## Dynamic holograms
 

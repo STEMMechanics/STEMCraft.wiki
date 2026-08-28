@@ -6,21 +6,95 @@ The `stemcraft:gift` custom item is defined in `data-packs/stemcraft-gifts/confi
 
 ## API
 
+Specifications use `<item>[,<quantity-or-range>]`. The quantity defaults to `1`. The item may be a vanilla material, namespaced custom item, or parameterized custom item.
+
+Use `api.gifts().isGift(item)` and `api.gifts().contents(item)` to inspect gifts. Returned contents are cloned.
+
+<!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/gift/GiftService.java -->
+Creates portable gifts containing one or more item stacks.
+
+### `createGift()`
+
+Creates an unstackable Gift containing cloned copies of the supplied items.
+
+**Parameters**
+
+- `contents` — item stacks to place in the Gift
+
+**Returns**
+
+- the created Gift item
+
+**Example: Creating a Gift**
+
 ```java
+
 ItemStack gift = api.gifts().createGift(List.of(
     new ItemStack(Material.EMERALD, 3),
     new ItemStack(Material.COOKED_BEEF, 5)
 ));
 
-ItemStack randomized = api.gifts().createGiftFromSpecs(List.of(
+```
+
+### `createGiftFromSpecs()`
+
+Creates a Gift from compact item specifications.
+
+**Parameters**
+
+- `specifications` — item IDs with optional fixed or ranged quantities
+
+**Returns**
+
+- the created Gift item
+
+**Example: Creating a randomized Gift**
+
+```java
+
+ItemStack gift = api.gifts().createGiftFromSpecs(List.of(
     "emerald,1-3",
     "stemcraft:animal_barrel[animal=chicken]"
 ));
+
 ```
 
-Specifications use `<item>[,<quantity-or-range>]`. The quantity defaults to `1`. The item may be a vanilla material, namespaced custom item, or parameterized custom item.
+### `createItem()`
 
-Use `api.gifts().isGift(item)` and `api.gifts().contents(item)` to inspect gifts. Returned contents are cloned.
+Creates one item stack from a compact item specification.
+
+**Parameters**
+
+- `specification` — vanilla or custom item ID with an optional quantity
+
+**Returns**
+
+- the created item, or `null` when the specification is invalid
+
+### `contents()`
+
+Reads cloned contents from a Gift.
+
+**Parameters**
+
+- `gift` — item to inspect
+
+**Returns**
+
+- cloned contents, or an empty list when the item is not a Gift
+
+### `isGift()`
+
+Checks whether an item is a STEMCraft Gift.
+
+**Parameters**
+
+- `item` — item to inspect
+
+**Returns**
+
+- `true` when the item is a Gift
+<!-- /javadoc -->
 
 ## Admin command
 
