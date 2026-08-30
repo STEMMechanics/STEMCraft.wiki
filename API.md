@@ -124,7 +124,7 @@ Whether a save checkpoint is currently running.
 
 ### Coordinate bar
 
-`CoordinateBarService` lets extensions register ordered, player-specific `Component` providers for `/coordbar`. Providers return `null` when inactive. Registrations are keyed by owning plugin and ID, replace cleanly during reloads, and are discarded when their owning plugin is disabled.
+`CoordinateBarService` lets extensions register ordered, player-specific `Component` providers for `/coordbar`. Providers return `null` when inactive. Registrations are keyed by owning plugin and ID, replace cleanly during reloads, and are discarded when their owning plugin is disabled. Extensions can also register amendments appended directly to the built-in world, time, or direction section. Amendments must supply their own spacing and are rendered without an automatic separator.
 
 <!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/coordinatebar/CoordinateBarService.java -->
 Extension point for adding contextual, live content to the coordinate boss bar.
@@ -137,6 +137,19 @@ Lower priority values render first. Registrations belonging to disabled plugins 
 ### `unregister()`
 
 Remove one provider registration.
+
+### `registerAmendment()`
+
+Register or replace content appended directly to a built-in section.
+No spacing or separator is inserted; the provider must include any desired whitespace.
+
+### `unregisterAmendment()`
+
+Remove one built-in section amendment.
+
+### `renderAmendments()`
+
+Render amendments for one built-in section in display order.
 
 ### `render()`
 
