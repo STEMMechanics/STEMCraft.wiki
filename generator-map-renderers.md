@@ -9,3 +9,61 @@ The policy provides `displayName()`, `surfaceY(Column)` and an optional `color(C
 Deep embeds its policy in `DeepGenerator.mapRenderer()`. It starts beneath the generator's roof boundary, skips solid ceiling until it reaches air, then renders the first visible surface below it. Columns with no open cavern are transparent. Water uses biome water colors; this is an opaque top-surface map, not a translucent-fluid or multi-level cave map. Elevation shading uses the selected surface instead of the roof heightmap.
 
 After deployment run `pl3xmap fullrender <deep-world-name>` from the console and refresh the web map. Existing tiles retain the old gray roof until rerendered. This changes map pixels only: no terrain regeneration or dimension ceiling flags are needed. Pl3xMap 26.2-554 is the tested integration target.
+
+## Public contract
+
+<!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/world/generation/GeneratorMapRenderer.java -->
+Optional generator-owned map policy, independent of Pl3xMap classes.
+Implementations must be thread-safe and must only read the supplied snapshot column:
+rendering runs off the server thread and must not load chunks or access live Bukkit worlds.
+
+### `displayName()`
+
+@return the display name for the generated world's basic map.
+
+### `surfaceY()`
+
+Select a surface from the saved column.
+
+**Parameters**
+
+- `column` — read-only block data with inclusive minimum and exclusive maximum heights
+
+**Returns**
+
+- surface Y, or a value below `Column#minY()` for a transparent pixel
+
+### `color()`
+
+Optionally customize the biome-corrected surface color.
+
+**Parameters**
+
+- `column` — read-only source column
+
+- `y` — selected surface height
+
+- `argb` — default opaque surface color (water uses the biome's water color)
+
+**Returns**
+
+- final ARGB pixel; zero is transparent
+
+Snapshot access scoped to one column; do not retain this object after rendering.
+
+### `minY()`
+
+@return inclusive world minimum Y.
+
+### `maxY()`
+
+@return exclusive world maximum Y.
+
+### `isAir()`
+
+@param y in-range height @return whether this block is air.
+
+### `isVisible()`
+
+@param y in-range height @return whether this block has a visible map color or fluid.
+<!-- /javadoc -->
