@@ -8,6 +8,8 @@ Service for managing tab completion providers.
 ### `register()`
 
 Register a tab completion provider with a specific name.
+Registering an existing name replaces its provider. Core defaults are registered
+before feature services so services can override or expand them.
 
 **Parameters**
 
