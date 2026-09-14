@@ -16,15 +16,11 @@ declare STEMCraft as a dependency or soft dependency before accessing it.
 
 **Returns**
 
-- the active API instance, or `null` before STEMCraft enables
+- the active API instance, or `null` before STEMCraft enables 
 
-**Example: Getting the API**
+Example:
 
-```java
-
-STEMCraftAPI api = STEMCraftAPI.api();
-
-```
+ <pre>`STEMCraftAPI api = STEMCraftAPI.api();`</pre>
 <!-- /javadoc -->
 
 ## Service Accessors
