@@ -28,6 +28,7 @@ Example:
 `STEMCraftAPI` exposes the following runtime service families:
 
 - `commands()`
+- `debug()`
 - `coordinateBar()`
 - `comets()`
 - `config()`
