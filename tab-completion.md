@@ -21,7 +21,7 @@ before feature services so services can override or expand them.
 
 ```java
 
-api.tabComplete().register("arena", (player, args) -> arenaIds);
+api.tabComplete().register("arena", (player, args, currentArgument) -> arenaIds);
 
 ```
 
@@ -35,7 +35,25 @@ Get a list of tab completions for a specific provider name.
 
 - `player` — The player requesting tab completions.
 
-- `args` — The current arguments typed by the player.
+- `args` — Provider context supplied by the command's placeholder.
+
+**Returns**
+
+- A list of tab completions.
+
+### `getCompletionList()`
+
+Get completions while supplying the current argument separately from provider context.
+
+**Parameters**
+
+- `name` — The name of the tab completion provider.
+
+- `player` — The player requesting the completions.
+
+- `args` — Provider context resolved from completed command arguments.
+
+- `currentArgument` — The current argument being completed.
 
 **Returns**
 
@@ -45,15 +63,23 @@ Get a list of tab completions for a specific provider name.
 <!-- javadoc:all api/src/main/java/dev/stemcraft/api/service/tabcomplete/TabCompletionProvider.java -->
 Functional interface for providing tab completions for commands.
 
+
+
+The current argument is supplied separately from the provider context so
+providers can append or otherwise inspect the text currently being completed.
+
 ### `provide()`
 
-Provides a list of tab completions based on the player and current arguments.
+Provides a list of tab completions based on the player, provider context,
+and current argument.
 
 **Parameters**
 
 - `player` — The player requesting tab completions.
 
-- `args` — The current arguments typed by the player.
+- `args` — Provider context supplied by the command's placeholder.
+
+- `currentArgument` — The argument currently being completed.
 
 **Returns**
 
