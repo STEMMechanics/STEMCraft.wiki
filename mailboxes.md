@@ -124,6 +124,8 @@ Public API for sending and querying mailbox deliveries.
 
 Queues mail for delivery. A written letter is generated automatically and
 included with any supplied items; an empty item list sends a letter only.
+Use `MailSendRequest#withTitle(String)` or the explicit-title
+constructor when the generated letter should use a custom title.
 
 **Parameters**
 
